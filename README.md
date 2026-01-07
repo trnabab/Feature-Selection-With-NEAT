@@ -18,6 +18,13 @@ pip install -e .
 ## Quick start
 Implementation steps will be added incrementally with guidance. A simple CLI entry point will be created later.
 
+## Baselines (current)
+- Logistic regression on all encoded features (`feature_selection_neat.baseline.log_reg_auc`).
+- SelectKBest + logistic regression with tunable k (`feature_selection_neat.baseline.select_kbest_log_reg`).
+
+## Tests
+After `pip install -e .`, run `python -m pytest -q`.
+
 ## Roadmap (teaching checkpoints)
 1) Explain feature selection and why evolutionary search helps.
 2) Define genome + fitness (no data leakage).
