@@ -22,6 +22,13 @@ Implementation steps will be added incrementally with guidance. A simple CLI ent
 - Logistic regression on all encoded features (`feature_selection_neat.baseline.log_reg_auc`).
 - SelectKBest + logistic regression with tunable k (`feature_selection_neat.baseline.select_kbest_log_reg`).
 
+## Evolution plan (next)
+- Genome: binary mask over features (1 = select, 0 = drop).
+- Fitness: validation AUC minus penalty * (selected_features / total_features) to discourage large masks.
+- Variation: uniform crossover; mutation flips bits with some probability.
+- Selection: rank by fitness; keep best; optional early stopping if fitness plateaus.
+- No leakage: fitness uses only train/val; test is used once at the end.
+
 ## Tests
 After `pip install -e .`, run `python -m pytest -q`.
 

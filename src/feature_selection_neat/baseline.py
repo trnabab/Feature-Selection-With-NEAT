@@ -1,6 +1,6 @@
 from sklearn.linear_model import LogisticRegression
 from sklearn.metrics import roc_auc_score
-from sklearn.feature_selection import SelectKBest, f_classif
+from sklearn.feature_selection import SelectKBest, VarianceThreshold, f_classif
 from sklearn.pipeline import make_pipeline
 from sklearn.preprocessing import StandardScaler
 
@@ -11,7 +11,10 @@ def log_reg_auc(train_X, train_y, val_X, val_y, test_X, test_y):
     Returns a dict with val_auc, test_auc, n_features, and the fitted model.
     """
 
-    model = LogisticRegression(max_iter=2000)
+    model = make_pipeline(
+        StandardScaler(with_mean=False),
+        LogisticRegression(max_iter=3000),
+    )
     model.fit(train_X, train_y)
 
     val_pred = model.predict_proba(val_X)[:, 1]
@@ -35,6 +38,7 @@ def select_kbest_log_reg(train_X, train_y, val_X, val_y, test_X, test_y, k=100):
     """
 
     pipeline = make_pipeline(
+        VarianceThreshold(threshold=0.0),
         SelectKBest(score_func=f_classif, k=k),
         StandardScaler(with_mean=False),
         LogisticRegression(max_iter=3000),

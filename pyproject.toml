@@ -4,6 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "feature-selection-neat"
+version = "0.1.0"
 description = "Feature selection with a simple NEAT-inspired evolutionary search."
 readme = "README.md"
 requires-python = ">=3.11"
@@ -20,3 +21,6 @@ dependencies = [
 
 [project.urls]
 homepage = "https://github.com/yourname/feature-selection-neat"
+
+[project.scripts]
+feature-selection-neat = "feature_selection_neat.run:main"
